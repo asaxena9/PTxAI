@@ -1,12 +1,55 @@
+import { existsSync, readFileSync } from "node:fs";
+import { cp, mkdir, rm } from "node:fs/promises";
+import { resolve } from "node:path";
 import vinext from "vinext";
-import { defineConfig } from "vite";
-import hostingConfig from "./.openai/hosting.json";
-import { sites } from "./build/sites-vite-plugin";
+import { defineConfig, type Plugin } from "vite";
 
 const SITE_CREATOR_PLACEHOLDER_DATABASE_ID =
   "00000000-0000-4000-8000-000000000000";
 
+// `.openai/hosting.json` belongs to the hosting service the demo was deployed
+// on and is kept out of git. Without it the app builds and runs locally with
+// no hosting bindings, which is all a local build needs.
+const HOSTING_FILE = resolve(process.cwd(), ".openai", "hosting.json");
+
+const hostingConfig: { d1?: string | null; r2?: string | null } = existsSync(
+  HOSTING_FILE,
+)
+  ? JSON.parse(readFileSync(HOSTING_FILE, "utf8"))
+  : {};
+
 const { d1, r2 } = hostingConfig;
+
+// After a build, copies the hosting file (and database migrations, if any)
+// into `dist/.openai` for the hosting service. Does nothing when the hosting
+// file is absent, as in a fresh clone.
+function hostingMetadata(): Plugin {
+  let root = process.cwd();
+
+  return {
+    name: "hosting-metadata",
+    apply: "build",
+    configResolved(config) {
+      root = config.root;
+    },
+    async closeBundle() {
+      const hostingFile = resolve(root, ".openai", "hosting.json");
+      if (!existsSync(hostingFile)) {
+        return;
+      }
+      const outputDirectory = resolve(root, "dist", ".openai");
+      await rm(outputDirectory, { recursive: true, force: true });
+      await mkdir(outputDirectory, { recursive: true });
+      await cp(hostingFile, resolve(outputDirectory, "hosting.json"));
+      const migrations = resolve(root, "drizzle");
+      if (existsSync(migrations)) {
+        await cp(migrations, resolve(outputDirectory, "drizzle"), {
+          recursive: true,
+        });
+      }
+    },
+  };
+}
 
 // macOS Seatbelt blocks FSEvents, so Codex previews need polling for HMR.
 const isCodexSeatbeltSandbox = process.env.CODEX_SANDBOX === "seatbelt";
@@ -49,7 +92,7 @@ export default defineConfig(async () => {
       : undefined,
     plugins: [
       vinext(),
-      sites(),
+      hostingMetadata(),
       cloudflare({
         viteEnvironment: { name: "rsc", childEnvironments: ["ssr"] },
         config: localBindingConfig,

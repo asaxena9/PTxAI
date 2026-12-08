@@ -13,5 +13,5 @@ experiments/pose-benchmark/results/orientation-head-up/summary.json	7168	e18c6fc
 ml/.generated/relay-temporal-synthetic-v1.manifest.json	2394	d24e27056bf01434214972f9db166d2584bb36d0c74a13b9a1cf520132c53034	regenerate: python3 ml/run_experiment.py
 ml/.generated/relay-temporal-synthetic-v1.npz	2709811	a471062306b2156603a1d7d0ece36e51fd008055d50d078973b0007e720503ac	regenerate: python3 ml/run_experiment.py
 ml/.generated/relay-temporal-v1.pt	12856	51b1fa78f965e4a43b7a8225e22b8d2c7ed4f0668b2ebb4312b6cded9a3b949b	regenerate: python3 ml/run_experiment.py
-.openai/hosting.json	91	ec611cbaf2e017dbb1e97851d8380902eb14902b159bbcaf69043cd7b2ae06bc	hosting file from the starter template; kept privately by the owner; needed by vite.config.ts
-build/sites-vite-plugin.ts	1254	81b7cbfaeb970611572256aba0e313425beb3809f6426f63750696c15d9c756b	hosting file from the starter template; kept privately by the owner; needed by vite.config.ts
+.openai/hosting.json	91	ec611cbaf2e017dbb1e97851d8380902eb14902b159bbcaf69043cd7b2ae06bc	hosting file of the service the demo was deployed on; kept privately by the owner; not needed to build
+build/sites-vite-plugin.ts	1254	81b7cbfaeb970611572256aba0e313425beb3809f6426f63750696c15d9c756b	packaging plugin from the starter template; kept privately by the owner; no longer used, vite.config.ts carries its own step

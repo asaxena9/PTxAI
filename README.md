@@ -13,7 +13,7 @@ Relay, a browser app that coaches home physical-therapy exercises through the ph
 ## State
 
 - **Technical MVP, not in active development.** The app, its tests and the temporal-model pipeline are complete as described below. It is not a medical device.
-- **A fresh clone does not build yet.** `vite.config.ts` imports `.openai/hosting.json` and `build/sites-vite-plugin.ts`, two hosting files from the starter template the app began from. They are kept out of git, so `npm run dev` and `npm run build` work only in the owner's working copy until the config no longer requires them. The tests and the experiment scripts do not need them.
+- **A fresh clone builds and runs.** `npm ci`, then `npm run build` or `npm run dev`. The file that ties the demo to its hosting service (`.openai/hosting.json`) is kept out of git; without it the build simply skips the hosting step.
 - **The research documents are a record.** The research has moved on to a separate, private project; these documents are kept as they were written.
 
 ## Check
@@ -32,7 +32,7 @@ Runs the temporal-model test file with Node's own test runner (Node 22.13 or new
 
 ## Neighbours and notes
 
-- Private sibling repositories: `ptxai-early-research` holds the August research archive and the internal working notes; `ptxai-research` holds the current research. In the owner's working copy, `experiments/autoresearch`, `CLAUDE.md`, `AGENTS.md` and a few internal notes in `docs/` are local links into `ptxai-early-research`, excluded from git. Those links, and the archive scripts behind them, expect `ptxai-early-research` to sit beside this folder. Two frozen result files (`experiments/synthetic-temporal-audit/results/2026-08-07/results.json` and `experiments/temporal-sampling-audit/results/2026-08-07-pilot/manifest.json`) record the old home path and are left as written.
+- Two private repositories sit beside this one: the first holds the August research archive and the internal working notes, the second the current research. In the owner's working copy, `experiments/autoresearch`, `CLAUDE.md`, `AGENTS.md` and a few internal notes in `docs/` are local links into the first, excluded from git. Those links, and the archive scripts behind them, work only in the owner's working copy. Two frozen result files (`experiments/synthetic-temporal-audit/results/2026-08-07/results.json` and `experiments/temporal-sampling-audit/results/2026-08-07-pilot/manifest.json`) record the old home path and are left as written.
 - Design and evidence documents: `docs/`, starting with [Architecture](docs/ARCHITECTURE.md), [Movement evaluation](docs/MOVEMENT_EVALUATION.md) and [Known limitations](docs/KNOWN_LIMITATIONS.md).
 
 ## How it works
@@ -170,4 +170,12 @@ The pose benchmark downloads checksum-verified public clips and model assets. It
 
 Relay is a technical MVP, not a medical device. The most important next experiment is to record consented right heel slides around 70 to 100 degrees on representative iPhones and Android phones, synchronized to an independent electrogoniometer or optical reference, varying camera yaw, distance, clothing, lighting, occlusion and participants, with the pipeline frozen first. It should measure signed and peak angle error, selected-leg identity failures, confidence-gate abstention, missed or late 90-degree warnings, rep and hold errors, and end-to-end spoken-cue latency. That is the shortest path from a credible technical MVP to evidence about whether its most safety-sensitive behavior is usable.
 
-Built by [Aditya Saxena](https://github.com/asaxena9). No open-source license has been applied yet, so the code is shared for reading and evaluation; contact the author about other uses.
+## License
+
+Built by [Aditya Saxena](https://github.com/asaxena9).
+
+The code and documents in this repository are under the [PolyForm Noncommercial License 1.0.0](LICENSE.md): anyone may read, run, change and share them for noncommercial purposes such as study, research, teaching and personal use. Commercial use needs the author's permission; contact him.
+
+Required Notice: Copyright Aditya Saxena (https://github.com/asaxena9)
+
+Files from other projects keep their own terms and are not covered by the license above: the MediaPipe runtime in `public/mediapipe/` and the pose model `public/models/pose_landmarker_full.task` are Google's ([MediaPipe](https://github.com/google-ai-edge/mediapipe), Apache License 2.0 for the runtime; see the model card for the model), and `public/pdf.worker.min.mjs` is Mozilla's [PDF.js](https://github.com/mozilla/pdf.js) worker (Apache License 2.0). The packages installed by `npm ci` carry their own licenses.
