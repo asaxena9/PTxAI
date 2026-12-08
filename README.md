@@ -79,7 +79,7 @@ The product is one proving ground for a larger question: can a compact causal de
 - [Results ledger](docs/RESULTS_LEDGER.tsv): dated numeric claims with their evidence class and source.
 - [Replay demo](experiments/e0-native-fusion/replay_demo_v0/README.md): a self-contained page that replays a rank-8 LoRA adaptation of LFM2.5-1.2B against UI-PRMD ground truth, failures included.
 
-The raw GPU experiment archive (checkpoints, arrays and logs, about 14 GB) is not in this repository, and neither are the August automated-research records (reports, manifests and checksums), which are kept in a private repository. The tracked experiments under `experiments/` are.
+The raw GPU experiment archive (checkpoints, arrays and logs, about 14 GB) is not in this repository, and neither are the August automated-research records (reports, manifests and checksums), which are kept in a private repository. The experiments tracked under `experiments/` are in this repository.
 
 ## Run it
 
@@ -178,4 +178,4 @@ The code and documents in this repository are under the [PolyForm Noncommercial 
 
 Required Notice: Copyright Aditya Saxena (https://github.com/asaxena9)
 
-Files from other projects keep their own terms and are not covered by the license above: the MediaPipe runtime in `public/mediapipe/` and the pose model `public/models/pose_landmarker_full.task` are Google's ([MediaPipe](https://github.com/google-ai-edge/mediapipe), Apache License 2.0 for the runtime; see the model card for the model), and `public/pdf.worker.min.mjs` is Mozilla's [PDF.js](https://github.com/mozilla/pdf.js) worker (Apache License 2.0). The packages installed by `npm ci` carry their own licenses.
+Files from other projects keep their own terms and are not covered by the license above: the MediaPipe runtime in `public/mediapipe/` and the pose model `public/models/pose_landmarker_full.task` are Google's ([MediaPipe](https://github.com/google-ai-edge/mediapipe), Apache License 2.0 for the runtime; the model is listed as Apache License 2.0 on its [model card](https://huggingface.co/litert-community/MediaPipe-PoseLandmarker-Full)), and `public/pdf.worker.min.mjs` is Mozilla's [PDF.js](https://github.com/mozilla/pdf.js) worker (Apache License 2.0). The movement recordings replayed in `experiments/e0-native-fusion/replay_demo_v0/replay.html` come from the UI-PRMD data set (University of Idaho) and stay under that data set's terms. The packages installed by `npm ci` carry their own licenses.
