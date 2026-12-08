@@ -44,6 +44,7 @@ next-env.d.ts
 
 # tool-local state and template scaffold remnants
 /.claude/
+.claude/worktrees/
 /.openai/
 /build/
 /db/

@@ -28,11 +28,11 @@ Runs the temporal-model test file with Node's own test runner (Node 22.13 or new
 
 - **In git:** the models the app serves (`public/models/`: the MediaPipe pose model and runtime, and the shipped 7,813-byte temporal model), the temporal-model pipeline and its measured results (`ml/`), and dated benchmark results.
 - **Not in git, rebuilt on demand:** the public clips and pose models used by the pose benchmark (`python experiments/pose-benchmark/download_assets.py`, checksums pinned in `provenance.json`), its latest-run output, and the synthetic training set and checkpoint in `ml/.generated/` (`python3 ml/run_experiment.py`). [`local-files.tsv`](local-files.tsv) lists each of these with its sha256, plus the two hosting files named above.
-- **Not in this repository:** the raw GPU experiment archive (checkpoints and arrays, about 14 GB) and the automated-research records and internal working notes, which are kept in a private repository.
+- **Not in this repository:** the raw GPU experiment archive (checkpoints and arrays, about 14 GB) and the automated-research records and internal working notes, which are kept in a private repository. The checkpoints and arrays of that archive were deleted after the runs and are not kept anywhere; its records are.
 
 ## Neighbours and notes
 
-- Private sibling repositories: `ptxai-early-research` holds the August research archive and the internal working notes; `ptxai-research` holds the current research. In the owner's working copy, `experiments/autoresearch`, `CLAUDE.md`, `AGENTS.md` and a few internal notes in `docs/` are local links into `ptxai-early-research`, excluded from git.
+- Private sibling repositories: `ptxai-early-research` holds the August research archive and the internal working notes; `ptxai-research` holds the current research. In the owner's working copy, `experiments/autoresearch`, `CLAUDE.md`, `AGENTS.md` and a few internal notes in `docs/` are local links into `ptxai-early-research`, excluded from git. Those links, and the archive scripts behind them, expect `ptxai-early-research` to sit beside this folder. Two frozen result files (`experiments/synthetic-temporal-audit/results/2026-08-07/results.json` and `experiments/temporal-sampling-audit/results/2026-08-07-pilot/manifest.json`) record the old home path and are left as written.
 - Design and evidence documents: `docs/`, starting with [Architecture](docs/ARCHITECTURE.md), [Movement evaluation](docs/MOVEMENT_EVALUATION.md) and [Known limitations](docs/KNOWN_LIMITATIONS.md).
 
 ## How it works
@@ -75,7 +75,7 @@ The product is one proving ground for a larger question: can a compact causal de
 - [Nexus design](docs/POSE_NATIVE_NEXUS_DESIGN_2026.md) and [streaming decoder design](docs/POSE_NATIVE_STREAMING_DECODER_2026.md): fusing pose tokens into a 25.8M-parameter causal transformer, with parameter counts and phone latency and memory budgets.
 - [One-billion backbone frontier](docs/ONE_BILLION_BACKBONE_FRONTIER_2026-08-13.md): candidate 1B-class backbones, their licenses and memory envelopes.
 - [First proof proposal](docs/FIRST_PROOF_PROPOSAL_2026-08-10.md), [physical AI research plan](docs/PHYSICAL_AI_RESEARCH_2026.md), [scale and data plan](docs/SCALE_AND_DATA_AUTORESEARCH_2026.md) and [why no one built this](docs/WHY_NO_ONE_BUILT_THIS_2026-08-11.md).
-- [Research state, 7 August 2026](docs/RESEARCH_STATE_2026-08-07.md): a superseded snapshot kept as a record.
+- [Research state, first snapshot](docs/RESEARCH_STATE_2026-08-07.md): a superseded snapshot kept as a record.
 - [Results ledger](docs/RESULTS_LEDGER.tsv): dated numeric claims with their evidence class and source.
 - [Replay demo](experiments/e0-native-fusion/replay_demo_v0/README.md): a self-contained page that replays a rank-8 LoRA adaptation of LFM2.5-1.2B against UI-PRMD ground truth, failures included.
 
@@ -115,7 +115,7 @@ npm run test:ml
 npm run build
 ```
 
-`npm run test:all` runs all five. The Vitest suite has 27 test files and the temporal model has its own Node test file. The last recorded full run, with lint, the type check, both test suites and the production build passing, was on 2026-07-27; the suite has grown since, so run it again before relying on it.
+`npm run test:all` runs all five. The Vitest suite has 26 test files and the temporal model has its own Node test file. The last recorded full run passed lint, the type check, both test suites and the production build; the suite has grown since, so run it again before relying on it.
 
 Focused experiments:
 
