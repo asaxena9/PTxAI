@@ -6,6 +6,35 @@ Relay currently supports three knee-rehabilitation exercises: heel slides, strai
 
 Next to the product, this repository keeps the research layer behind it: a reproducible synthetic temporal-model pipeline with a model card, benchmark reports on public data, and the design and evidence documents for a compact model that reads body pose directly instead of going through text.
 
+## What this is
+
+Relay, a browser app that coaches home physical-therapy exercises through the phone or laptop camera, with everything running on the device; and the public half of the research behind it (a tiny temporal model, benchmarks on public data, design documents for a model that reads body pose directly). The sections below this block describe both in full.
+
+## State
+
+- **Technical MVP, not in active development.** The app, its tests and the temporal-model pipeline are complete as described below. It is not a medical device.
+- **A fresh clone does not build yet.** `vite.config.ts` imports `.openai/hosting.json` and `build/sites-vite-plugin.ts`, two hosting files from the starter template the app began from. They are kept out of git, so `npm run dev` and `npm run build` work only in the owner's working copy until the config no longer requires them. The tests and the experiment scripts do not need them.
+- **The research documents are a record.** The research has moved on to a separate, private project; these documents are kept as they were written.
+
+## Check
+
+```bash
+npm run test:ml
+```
+
+Runs the temporal-model test file with Node's own test runner (Node 22.13 or newer, no `npm install` needed). Expected: `tests 7`, `pass 7`, `fail 0`. The full suite, after `npm ci`, is `npm run test:all` (see [Verify it](#verify-it)).
+
+## Data and models
+
+- **In git:** the models the app serves (`public/models/`: the MediaPipe pose model and runtime, and the shipped 7,813-byte temporal model), the temporal-model pipeline and its measured results (`ml/`), and dated benchmark results.
+- **Not in git, rebuilt on demand:** the public clips and pose models used by the pose benchmark (`python experiments/pose-benchmark/download_assets.py`, checksums pinned in `provenance.json`), its latest-run output, and the synthetic training set and checkpoint in `ml/.generated/` (`python3 ml/run_experiment.py`). [`local-files.tsv`](local-files.tsv) lists each of these with its sha256, plus the two hosting files named above.
+- **Not in this repository:** the raw GPU experiment archive (checkpoints and arrays, about 14 GB) and the automated-research records and internal working notes, which are kept in a private repository.
+
+## Neighbours and notes
+
+- Private sibling repositories: `ptxai-early-research` holds the August research archive and the internal working notes; `ptxai-research` holds the current research. In the owner's working copy, `experiments/autoresearch`, `CLAUDE.md`, `AGENTS.md` and a few internal notes in `docs/` are local links into `ptxai-early-research`, excluded from git.
+- Design and evidence documents: `docs/`, starting with [Architecture](docs/ARCHITECTURE.md), [Movement evaluation](docs/MOVEMENT_EVALUATION.md) and [Known limitations](docs/KNOWN_LIMITATIONS.md).
+
 ## How it works
 
 Every supported exercise runs through the same pipeline:
@@ -50,7 +79,7 @@ The product is one proving ground for a larger question: can a compact causal de
 - [Results ledger](docs/RESULTS_LEDGER.tsv): dated numeric claims with their evidence class and source.
 - [Replay demo](experiments/e0-native-fusion/replay_demo_v0/README.md): a self-contained page that replays a rank-8 LoRA adaptation of LFM2.5-1.2B against UI-PRMD ground truth, failures included.
 
-The raw GPU experiment archive (checkpoints, arrays and logs, about 14 GB) is not in this repository. Each experiment's report, manifest and checksums are.
+The raw GPU experiment archive (checkpoints, arrays and logs, about 14 GB) is not in this repository, and neither are the August automated-research records (reports, manifests and checksums), which are kept in a private repository. The tracked experiments under `experiments/` are.
 
 ## Run it
 
