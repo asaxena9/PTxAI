@@ -32,7 +32,7 @@ Runs the temporal-model test file with Node's own test runner (Node 22.13 or new
 
 ## Neighbours and notes
 
-- Two private repositories sit beside this one: the first holds the August research archive and the internal working notes, the second the current research. In the owner's working copy, `experiments/autoresearch`, `CLAUDE.md`, `AGENTS.md` and a few internal notes in `docs/` are local links into the first, excluded from git. Those links, and the archive scripts behind them, work only in the owner's working copy. Two frozen result files (`experiments/synthetic-temporal-audit/results/2026-08-07/results.json` and `experiments/temporal-sampling-audit/results/2026-08-07-pilot/manifest.json`) record the old home path and are left as written.
+- Two private repositories sit beside this one: the first holds the August research archive and the internal working notes, the second the current research. Two frozen result files (`experiments/synthetic-temporal-audit/results/2026-08-07/results.json` and `experiments/temporal-sampling-audit/results/2026-08-07-pilot/manifest.json`) record the old home path and are left as written.
 - Design and evidence documents: `docs/`, starting with [Architecture](docs/ARCHITECTURE.md), [Movement evaluation](docs/MOVEMENT_EVALUATION.md) and [Known limitations](docs/KNOWN_LIMITATIONS.md).
 
 ## How it works

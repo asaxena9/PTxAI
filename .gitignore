@@ -54,3 +54,6 @@ next-env.d.ts
 
 # raw GPU experiment archive (about 14 GB); each experiment's report and manifest stays in experiments/
 /experiments/autoresearch/
+
+# rendered example frames of a benchmark run (render_diagnostics.py) stay out of git
+/experiments/pose-benchmark/results/*/disagreement_examples.jpg
